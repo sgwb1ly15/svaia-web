@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-4">
+
+    <!-- Cabecera del panel -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="mb-0">Panel de usuario</h2>
+            <small class="text-muted">
+                Conectado como <strong>{{ current_user.username }}</strong> —
+                rol: <span class="badge bg-secondary">{{ current_user.role }}</span>
+            </small>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="{{ url_for('app.chat') }}" class="btn btn-primary">
+                <i class="bi bi-chat-dots me-1"></i> Abrir chat SVAIA
+            </a>
+            <a href="{{ url_for('auth.logout') }}" class="btn btn-outline-danger">Cerrar sesión</a>
+        </div>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- Recursos guardados -->
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Mis recursos guardados</h5>
+                    <span class="badge bg-primary rounded-pill">{{ recursos|length if recursos else 0 }}</span>
+                </div>
+                <div class="card-body">
+                    {% if recursos %}
+                        <ul class="list-group list-group-flush" id="lista-recursos">
+                            {% for r in recursos %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>{{ r.contenido }}</span>
+                                <button class="btn btn-sm btn-outline-danger"
+                                        onclick="eliminarRecurso({{ r.id }})">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p class="text-muted mb-0">No tenés recursos guardados aún.</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Agregar recurso -->
+            <div class="card shadow-sm mt-3">
+                <div class="card-header"><h5 class="mb-0">Guardar nuevo recurso</h5></div>
+                <div class="card-body">
+                    <form id="form-recurso" class="d-flex gap-2">
+                        <input type="text" id="input-recurso" class="form-control"
+                               placeholder="Ej: CVE-2024-1234 — XSS en jQuery" required>
+                        <button type="submit" class="btn btn-success">Guardar</button>
+                    </form>
+                    <p id="msg-recurso" class="mt-2 mb-0 text-muted small"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info de sesión -->
+        <div class="col-md-4">
+            <div class="card shadow-sm border-primary">
+                <div class="card-header bg-primary text-white"><h5 class="mb-0">Sesión activa</h5></div>
+                <div class="card-body">
+                    <p class="mb-1"><strong>Usuario:</strong> {{ current_user.username }}</p>
+                    <p class="mb-1"><strong>Rol:</strong> {{ current_user.role }}</p>
+                    <p class="mb-3 text-muted small">El JWT está almacenado en sesión Flask y se usa para autorizar las peticiones a la API.</p>
+                    <a href="{{ url_for('app.chat') }}" class="btn btn-primary w-100">
+                        <i class="bi bi-robot me-1"></i> Consultar al asistente IA
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    const JWT_TOKEN = "{{ jwt_token }}";
+
+    document.getElementById('form-recurso').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const contenido = document.getElementById('input-recurso').value.trim();
+        const msg = document.getElementById('msg-recurso');
+        if (!contenido) return;
+
+        try {
+            const res = await fetch('http://localhost:5001/api/recursos', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${JWT_TOKEN}`
+                },
+                body: JSON.stringify({ contenido })
+            });
+            if (res.ok) {
+                msg.textContent = 'Recurso guardado correctamente.';
+                msg.className = 'mt-2 mb-0 text-success small';
+                setTimeout(() => location.reload(), 1000);
+            } else {
+                msg.textContent = 'Error al guardar.';
+                msg.className = 'mt-2 mb-0 text-danger small';
+            }
+        } catch (err) {
+            msg.textContent = 'Error de conexión con la API.';
+            msg.className = 'mt-2 mb-0 text-danger small';
+        }
+    });
+
+    async function eliminarRecurso(id) {
+        if (!confirm('¿Eliminar este recurso?')) return;
+        try {
+            const res = await fetch(`http://localhost:5001/api/recursos/${id}`, {
+                method: 'DELETE',
+                headers: { 'Authorization': `Bearer ${JWT_TOKEN}` }
+            });
+            if (res.ok) location.reload();
+            else alert('No autorizado o no encontrado.');
+        } catch (err) {
+            alert('Error de conexión.');
+        }
+    }
+</script>
+{% endblock %}

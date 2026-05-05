@@ -1,0 +1,128 @@
+#main-navbar {
+    background-color: #2d4a52;
+    width: 100%;
+}
+
+#main-navbar .nav-link {
+    color: #ffffff;
+}
+
+#main-navbar .nav-link.active {
+    color: #3d9b8f !important;
+}
+
+#main-navbar .nav-link:hover {
+    color: #cccccc;
+}
+
+#main-navbar .btn-primary {
+    background-color: #3d9b8f;
+    border-color: #3d9b8f;
+    color: #ffffff;
+}
+
+#main-navbar .btn-primary:hover {
+    background-color: #2d7a6e;
+    border-color: #2d7a6e;
+}
+
+#main-navbar .form-control {
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: #000000;
+}
+
+#main-navbar .form-control::placeholder {
+    color: #888888;
+}
+
+#main-footer{
+    background-color: #2d4a52;
+    color: #ffffff;
+    padding: 40px 0;
+}
+
+#main-footer a {
+    color: #3d9b8f;
+    text-decoration: none;
+}
+
+#main-footer a:hover {
+    color: #2d7a6e;
+}
+
+#main-footer .bi {
+    font-size: 1.5rem;
+}
+
+.alert-warning {
+    background-color: #f0a500;
+    border-color: #f0a500;
+    color: #ffffff;
+}
+
+.alert-warning a {
+    color: #ffffff;
+}
+
+#hero {
+    background: linear-gradient(225deg, #2d4a52 0%, #e0e8ea 100%);
+    clip-path: ellipse(100% 100% at 50% 0%);
+    padding-bottom: 120px;
+}
+
+#hero .card {
+    background-color: rgb(152, 164, 166);
+    border: none;
+    color: #ffffff;
+}
+
+a.text-decoration-none {
+    color: inherit;
+}
+
+.numero {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    color: #ffffff;
+    font-weight: bold;
+    margin-bottom: 10px;
+    background-color: rgb(152, 164, 166);;
+    font-size: 1.2rem;
+}
+
+#precios {
+    background-color: #6b8f96;
+    clip-path: ellipse(100% 85% at 50% 100%);
+    padding-top: 180px;
+}
+
+#precios .card-header {
+    background-color: #2d4a52;
+    color: #ffffff;
+}
+
+.breadcrumb-item a {
+    color: #3d9b8f;
+}
+
+.chat-bg {
+    background: linear-gradient(135deg, #c5d5da 0%, #f5f7f8 100%);
+}
+
+.list-group-item.active {
+    background-color: #2d4a52;
+    border-color: #2d4a52;
+}
+
+.btn-eliminar {
+    display: none;
+}
+
+.list-group-item:hover .btn-eliminar {
+    display: block;
+}
